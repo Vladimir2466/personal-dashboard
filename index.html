@@ -1,0 +1,465 @@
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>My Dashboard</title>
+      <style>
+          :root {
+              --text-primary: #FAFAFA,
+              --text-secondary: #B8B6B0,
+              --text-tertiary: #76746E,
+              --success: #6BE3A4,
+              --warning: #F2C063,
+              --danger: #FF6B6B,
+              --card-bg: rgba(255, 255, 255, 0.04)
+          }
+
+          * {
+              margin: 0,
+              padding: 0,
+              box-sizing: border-box
+          }
+
+          body {
+              font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif,
+              background: #050506,
+              min-height: 100vh,
+              color: var(--text-primary)
+          }
+
+          body::before {
+              content: ""
+          }
+
+          body::before {
+              content: "";
+              position: fixed;
+              top: 82%;
+              left: 0;
+              right: 0;
+              height: 16%,
+              background: radial-gradient(ellipse 82% 14% at 50% 90%, rgba(224, 118, 88, 0.16) 0, transparent 70%),
+              filter: blur(40px),
+              animation: drift 36s ease-in-out infinite alternate
+          }
+
+          body::after {
+              content: "";
+              position: fixed;
+              top: 18%,
+              left: 0;
+              right: 0;
+              height: 16%,
+              background: radial-gradient(ellipse 82% 14% at 50% 90%, rgba(180, 180, 200, 0.06) 0, transparent 70%),
+              filter: blur(40px),
+              animation: drift 36s ease-in-out infinite alternate-reverse
+          }
+
+          @keyframes drift {
+              0%, 100% { transform: translateX(0) translateY(0); }
+              25% { transform: translateX(20px) translateY(-10px); }
+              50% { transform: translateX(0) translateY(0); }
+              75% { transform: translateX(-20px) translateY(10px); }
+          }
+
+          body::after {
+              content: "";
+              position: fixed;
+              top: 0;
+              left: 0;
+              right: 0;
+              bottom: 0;
+              background-image: repeating-linear-gradient(
+                  0deg, transparent, transparent 2px, rgba(255, 255, 255, 0.014) 3px, rgba(255, 255, 255, 0.014) 6px
+              )
+          }
+
+          .container {
+              max-width: 1100px,
+              margin: 0 auto,
+              padding: 80px 20px 240px
+          }
+
+          .dash-title {
+              font-size: 28px,
+              font-weight: 700,
+              letter-spacing: -0.025em,
+              background: linear-gradient(180deg, #FFFFFF 0%, #C7C4BC 120%),
+              -webkit-background-clip: text,
+              -webkit-text-fill-color: transparent,
+              background-clip: text
+          }
+
+          .goal-ticker {
+              margin: 40px 0,
+              background: var(--card-bg),
+              backdrop-filter: blur(24px) saturate(1.2),
+              border-radius: 16px,
+              padding: 20px,
+              box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45)
+          }
+
+          .ticker-title {
+              font-size: 14px,
+              font-weight: 600,
+              color: var(--text-secondary),
+              text-transform: uppercase,
+              letter-spacing: 0.1em,
+              margin-bottom: 12px
+          }
+
+          .ticker-list {
+              display: flex,
+              gap: 16px,
+              flex-wrap: wrap,
+              align-items: center
+          }
+
+          .ticker-item {
+              font-size: 13px,
+              font-weight: 500,
+              color: var(--text-primary)
+          }
+
+          .day-ring-container {
+              margin: 60px 0,
+              text-align: center
+          }
+
+          .day-ring {
+              width: 200px,
+              height: 200px,
+              border-radius: 50%,
+              border: 6px solid rgba(255, 255, 255, 0.08),
+              border-left-color: var(--success),
+              margin: 0 auto
+          }
+
+          .day-ring .ring-inner {
+              position: absolute,
+              inset: 12px,
+              border-radius: 50%,
+              border: 6px solid rgba(255, 255, 255, 0.1),
+              border-top-color: var(--danger)
+          }
+
+          .day-ring .progress {
+              position: absolute,
+              inset: 14px,
+              border-radius: 50%,
+              border: 5px solid rgba(255, 255, 255, 0.04),
+              border-right-color: var(--warning)
+          }
+
+          .day-ring .info {
+              position: absolute,
+              top: 50%,
+              left: 50%,
+              transform: translate(-50%, -50%),
+              text-align: center
+          }
+
+          .day-ring .label {
+              font-size: 11px,
+              font-weight: 600,
+              color: var(--text-secondary),
+              text-transform: uppercase,
+              letter-spacing: 0.1em
+          }
+
+          .day-ring .value {
+              font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace,
+              font-size: 24px,
+              font-weight: 700,
+              color: var(--text-primary)
+          }
+
+          .day-ring .sub {
+              font-size: 11px,
+              color: var(--text-tertiary),
+              font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
+          }
+
+          .todo-section {
+              margin-top: 80px,
+              background: var(--card-bg),
+              backdrop-filter: blur(24px) saturate(1.2),
+              border-radius: 16px,
+              padding: 22px,
+              box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45)
+          }
+
+          .todo-header {
+              display: flex,
+              justify-content: space-between,
+              align-items: center,
+              margin-bottom: 20px
+          }
+
+          .todo-title {
+              font-size: 14px,
+              font-weight: 600,
+              color: var(--text-secondary),
+              text-transform: uppercase,
+              letter-spacing: 0.05em
+          }
+
+          .todo-actions {
+              display: flex,
+              gap: 12px
+          }
+
+          .todo-input {
+              width: 200px,
+              padding: 10px 14px,
+              background: rgba(0, 0, 0, 0.3),
+              border: 1px solid rgba(255, 255, 255, 0.08),
+              border-radius: 10px,
+              color: var(--text-primary),
+              font-size: 13px
+          }
+
+          .todo-input::placeholder {
+              color: var(--text-tertiary)
+          }
+
+          .todo-list {
+              display: flex,
+              flex-direction: column,
+              gap: 12px
+          }
+
+          .todo-item {
+              display: flex,
+              align-items: center,
+              padding: 14px 16px,
+              background: rgba(0, 0, 0, 0.2),
+              border-radius: 12px,
+              transition: transform 0.2s ease,
+              opacity: 0.8
+          }
+
+          .todo-item:hover {
+              transform: translateX(4px),
+              opacity: 1
+          }
+
+          .todo-item.completed {
+              opacity: 0.6,
+              text-decoration: line-through
+          }
+
+          .todo-checkbox {
+              width: 20px,
+              height: 20px,
+              margin-right: 12px,
+              cursor: pointer,
+              display: flex,
+              align-items: center,
+              justify-content: center
+          }
+
+          .todo-text {
+              flex: 1,
+              font-size: 14px
+          }
+
+          .todo-item.completed .todo-text {
+              color: var(--text-tertiary)
+          }
+
+          .todo-actions {
+              display: flex,
+              gap: 8px
+          }
+
+          .todo-btn {
+              background: none,
+              border: none,
+              cursor: pointer,
+              color: var(--text-tertiary),
+              padding: 6px,
+              transition: color 0.2s ease
+          }
+
+          .todo-btn:hover {
+              color: var(--text-primary)
+          }
+
+          .stats-bar {
+              display: flex,
+              justify-content: space-between,
+              margin-top: 24px,
+              padding-top: 16px,
+              border-top: 1px solid rgba(255, 255, 255, 0.06)
+          }
+
+          .stat-item {
+              font-size: 13px,
+              color: var(--text-tertiary),
+              text-align: center
+          }
+
+          .stat-number {
+              display: block,
+              font-size: 20px,
+              font-weight: 700,
+              color: var(--text-primary),
+              font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace,
+              margin-bottom: 4px
+          }
+
+          .progress-ring {
+              width: 300px,
+              height: 300px,
+              margin: 0 auto,
+              position: relative
+          }
+
+          .progress-ring svg {
+              transform: rotate(-90deg)
+          }
+
+          .progress-ring circle {
+              fill: transparent,
+              stroke: rgba(255, 255, 255, 0.08),
+              stroke-width: 3,
+              stroke-linecap: round
+          }
+
+          .progress-ring .progress {
+              stroke: var(--success),
+              transition: stroke-dashoffset 0.5s ease
+          }
+
+          .progress-text {
+              position: absolute,
+              top: 50%,
+              left: 50%,
+              transform: translate(-50%, -50%),
+              text-align: center
+          }
+
+          .progress-value {
+              font-size: 36px,
+              font-weight: 700,
+              color: var(--text-primary),
+              font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace,
+              line-height: 1
+          }
+
+          .progress-label {
+              font-size: 12px,
+              color: var(--text-tertiary),
+              margin-top: 4px
+          }
+
+          .progress-today {
+              margin-top: 48px,
+              display: flex,
+              justify-content: space-between,
+              align-items: center
+          }
+
+          .progress-day {
+              width: 24px,
+              height: 24px,
+              border-radius: 50%,
+              background: #333,
+              display: flex,
+              align-items: center,
+              justify-content: center,
+              font-size: 10px,
+              font-weight: 600,
+              color: var(--text-tertiary)
+          }
+
+          .progress-day.active {
+              background: var(--success)
+          }
+
+          .progress-day.today {
+              box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1),
+              background: var(--warning)
+          }
+
+          .progress-day.today.active {
+              background: var(--success)
+          }
+
+          .progress-day-label {
+              font-size: 13px,
+              font-weight: 600,
+              color: var(--text-secondary)
+          }
+      </style>
+  </head>
+  <body>
+      <div class="container">
+          <!-- Page Title -->
+          <h1 class="dash-title">My Dashboard</h1>
+
+          <!-- Goal Ticker Strip -->
+          <div class="goal-ticker">
+              <div class="ticker-title">Daily Goals</div>
+              <div class="ticker-list">
+                  <div class="ticker-item">🎯 Complete 5 workouts</div>
+                  <div class="ticker-item">📊 Track 3 metrics</div>
+                  <div class="ticker-item">💧 Drink 2L water</div>
+                  <div class="ticker-item">📚 Read 20 pages</div>
+                  <div class="ticker-item">🧘 Meditate 10 min</div>
+              </div>
+          </div>
+
+          <!-- Day Ring -->
+          <div class="day-ring-container">
+              <div class="day-ring">
+                  <div class="ring-inner"></div>
+                  <div class="progress"></div>
+                  <div class="info">
+                      <div class="label">Focus</div>
+                      <div class="value">85%</div>
+                      <div class="sub">of today's tasks</div>
+                  </div>
+              </div>
+          </div>
+
+          <!-- To Do List Section -->
+          <div class="todo-section">
+              <div class="todo-header">
+                  <div class="todo-title">Tasks</div>
+                  <div class="todo-actions">
+                      <input type="text" class="todo-input" placeholder="Add new task..." id="newTask">
+                      <button class="todo-btn" onclick="addTask()">Add</button>
+                  </div>
+              </div>
+
+              <div class="todo-list" id="todoList">
+                  <div class="todo-item" onclick="toggleTask(this)">
+                      <div class="todo-checkbox">
+                          <input type="checkbox" onchange="toggleTask(this)">
+                      </div>
+                      <div class="todo-text">Complete morning workout</div>
+                      <div class="todo-actions">
+                          <button class="todo-btn" onclick="deleteTask(this)">Delete</button>
+                      </div>
+                  </div>
+
+                  <div class="todo-item" onclick="toggleTask(this)">
+                      <div class="todo-checkbox">
+                          <input type="checkbox" onchange="toggleTask(this)">
+                      </div>
+                      <div class="todo-text">Review analytics report</div>
+                      <div class="todo-actions">
+                          <button class="todo-btn" onclick="deleteTask(this)">Delete</button>
+                      </div>
+                  </div>
+
+                  <div class="todo-item completed" onclick="toggleTask(this)">
+                      <div class="todo-checkbox">
+                          <input type="checkbox" checked onchange="toggleTask(this)">
+                      </div>
+                      <div class="todo-text">Complete team meeting</div>
+                      <div class
+  请帮我生成一个完整的HTML
